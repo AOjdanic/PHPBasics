@@ -1,0 +1,10 @@
+{
+  "name": "lekmir/php-todo",
+  "type": "project",
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "require": {}
+}
