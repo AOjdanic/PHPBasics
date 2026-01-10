@@ -6,17 +6,14 @@ use App\Models\PdoUserRepository;
 
 class UserController
 {
-    public function __construct(private PdoUserRepository $storage)
-    {
-    }
+    public function __construct(private PdoUserRepository $storage) {}
 
     public function findIdByUsername(string $username): ?array
     {
         return $this->storage->findByUsername($username);
     }
 
-
-    public function createUser(string $username, string $password)
+    public function createUser(string $username, string $password): void
     {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $this->storage->create($username, $hash);

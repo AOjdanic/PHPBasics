@@ -8,19 +8,18 @@ use RuntimeException;
 
 class AuthController
 {
-    public function __construct(private UserController $user)
+    public function __construct(private UserController $user) {}
+
+    public function showLogin(): void
     {
+        View::render("auth/login");
     }
 
-    public function showLogin()
+    public function login(): void
     {
-        View::render('auth/login');
-    }
-
-    public function login()
-    {
-        $username = $_POST['username'] ?? null;
-        $password = $_POST['password'] ?? null;
+        $errors = [];
+        $username = $_POST["username"] ?? null;
+        $password = $_POST["password"] ?? null;
 
         if (empty($username)) {
             throw new RuntimeException("Username is required.");
@@ -31,7 +30,7 @@ class AuthController
         }
 
         if (empty($errors)) {
-            $user_id = $this->user->findIdByUsername($username)['id'] ?? null;
+            $user_id = $this->user->findIdByUsername($username)["id"] ?? null;
 
             if ($user_id === null) {
                 $this->user->createUser($username, $password);
@@ -42,21 +41,19 @@ class AuthController
             }
 
             if (empty($errors)) {
-                $user_id = $this->user->findIdByUsername($username)['id'];
-                $_SESSION['user_id'] = $user_id;
+                $user_id = $this->user->findIdByUsername($username)["id"];
+                $_SESSION["user_id"] = $user_id;
 
                 header("Location: /todos");
-                exit;
+                exit();
             }
         }
-
-        return $errors;
     }
 
-    public function logout()
+    public function logout(): void
     {
         session_destroy();
         header("Location: /login");
-        exit;
+        exit();
     }
 }
